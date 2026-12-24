@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Two orders, one cell · Import review</title>
+<style>
+:root{color-scheme:light;--ink:#141f3f;--second:#4c5b78;--blue:#2a46ca;--line:#d4dcec;--page:#f3f6fc;--pale:#e9edff;--card:#fff;--mono:Consolas,'SFMono-Regular','Liberation Mono',monospace;--ok:#036143;--hold:#87420c;--reject:#9d283c}
+*{box-sizing:border-box}html{scroll-padding-top:18px}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.48 'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}button,select,summary{cursor:pointer}button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible+span{outline:3px solid #4767ee;outline-offset:3px}button{border:0;background:none;padding:0;text-align:inherit}a{color:var(--blue)}svg{display:block}h1,h2,h3,p,pre{margin:0}code,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}.wrap{width:min(1120px,calc(100% - 92px));margin:auto}header{background:#fff;border-bottom:1px solid var(--line)}
+.top{display:flex;gap:16px;align-items:center;min-height:62px}.top .mark{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:-.028em;font-size:17px}.top .trail{color:var(--second);font-size:13px;border-left:1px solid var(--line);padding-left:16px}.top>a{margin-left:auto;font-size:13px;font-weight:600;text-decoration:none}.top>a:hover{text-decoration:underline}
+main{padding:30px 0 22px}.intro{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:23px}h1{font-size:clamp(30px,3.5vw,46px);font-weight:690;line-height:1.1;letter-spacing:-.05em}.intro p{margin-top:9px;color:var(--second);font-size:16px}.label{font-weight:700;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--second)}
+.case{display:grid;grid-template-columns:1fr 1.08fr;align-items:stretch;border-radius:19px;box-shadow:0 3px 9px #163c8808;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.left{min-width:0;background:#243fae;color:#fff;padding:26px 30px 27px;position:relative}.left .label{color:#c5d4ff}.left .row{display:flex;justify-content:space-between;align-items:center;gap:12px}.left .row code{font-size:13px;color:#dae5ff}.flow{width:100%;max-width:505px;height:auto;overflow:visible;margin:12px auto 8px}.flow text{font-family:var(--mono);font-size:23px;font-weight:700;fill:white}.flow .micro{fill:#dae5ff;font-size:12px;font-weight:400;font-family:'Segoe UI',system-ui,sans-serif}.left ul{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid #ffffff44;display:grid;grid-template-columns:1.08fr 1fr .93fr;gap:14px}.left li{display:grid;gap:5px;font-size:12px;color:#ccd8ff}.left li code{color:#fff;font-size:clamp(15px,1.35vw,19px);white-space:nowrap}
+.right{padding:24px 29px;display:flex;flex-direction:column;justify-content:center;gap:17px;min-width:0}.switches{display:grid;grid-template-columns:1.08fr .95fr;gap:18px}fieldset{padding:0;border:0;margin:0;min-width:0}legend{display:block;padding:0 0 8px;font-size:13px;font-weight:650}.choices{display:flex;gap:3px;background:#f0f3fa;border-radius:9px;padding:4px;position:relative}.choices label{flex:1;display:grid;position:relative;cursor:pointer}.choices input{position:absolute;opacity:0;width:1px;height:1px}.choices span{display:block;border:1px solid transparent;padding:7px 4px;line-height:1.3;border-radius:6px;color:#455375;text-align:center;font-weight:600;font-size:13px;white-space:nowrap}.choices input:checked+span{color:var(--blue);background:#fff;border-color:#d0d9ee;box-shadow:0 1px 3px #263f8e18}.choices input:disabled+span{opacity:.45;cursor:not-allowed}.outcome{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.badge{display:inline-flex;align-items:center;gap:6px;font:700 11px/1.1 'Segoe UI',system-ui,sans-serif;letter-spacing:.04em;border-radius:6px;padding:6px 9px;white-space:nowrap}.badge:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.hold{color:var(--hold);background:#ffeed9}.accept{color:var(--ok);background:#dff6ea}.reject{color:var(--reject);background:#fde6eb}.outcome h2{font-size:22px;line-height:1.17;letter-spacing:-.035em}.right p{font-size:14px;color:var(--second);margin-top:7px;min-height:42px;max-width:57ch}.focus-evidence{display:flex;justify-content:space-between;align-items:center;gap:11px;border-top:1px solid var(--line);padding-top:14px;flex-wrap:wrap}.focus-evidence code{font-size:12px;color:var(--second)}.ref{color:var(--blue);font-weight:650;font-size:13px;line-height:1.5;display:inline-flex;gap:5px;align-items:center}.ref:hover{text-decoration:underline}
+.section-head{margin:30px 0 13px;display:flex;justify-content:space-between;align-items:center;gap:12px}.section-head h2{font-size:23px;line-height:1.22;letter-spacing:-.034em}.section-head p{color:var(--second);font-size:13px;margin-top:3px}select{background:white;border:1px solid #bfcae0;border-radius:8px;max-width:100%;font-size:14px;padding:9px 32px 9px 12px}.sheet{display:grid;grid-template-columns:1.45fr 1fr;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:white}.list{min-width:0}.rollup{display:flex;align-items:center;gap:16px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--second);flex-wrap:wrap}.rollup b{color:var(--ink)}.rollup .count{margin-right:auto}.colhead,.pick{display:grid;grid-template-columns:.58fr 1.3fr 1.25fr .88fr;gap:10px;align-items:center;text-align:left;padding:0 18px;width:100%;min-width:0}.colhead{font-size:12px;color:var(--second);font-weight:600;background:#f8faff;min-height:35px;border-bottom:1px solid #e5eaf4}.pick{font-size:13px;min-height:42px;border-bottom:1px solid #e8edf6}.pick:last-child{border-bottom:0}.pick[aria-pressed=true]{background:#e9efff;box-shadow:inset 4px 0 var(--blue);color:#17369d}.pick:hover{background:#eef3fd}.pick:focus-visible{outline-offset:-3px}.pick .badge{justify-self:start;font-size:10px;padding:5px 7px}.pick code{overflow-wrap:anywhere;min-width:0}.pick code:first-child{color:var(--second)}#lines{max-height:300px;overflow:auto;scrollbar-color:#acb8d4 white}.aside{min-width:0;background:#fcfdff;border-left:1px solid var(--line);padding:20px 23px;display:flex;gap:12px;flex-direction:column}.aside h3{font-size:18px;letter-spacing:-.025em;display:flex;justify-content:space-between;align-items:center}.aside p{font-size:14px}.aside .quote{border-left:3px solid #a8b8e6;color:var(--second);padding-left:11px;white-space:pre-line;overflow-wrap:anywhere}.details{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;margin:0;font-size:13px}.details dt{color:var(--second)}.details dd{margin:0;text-align:right;overflow-wrap:anywhere;font-family:var(--mono)}.tags{display:flex;flex-wrap:wrap;gap:7px}.tag{display:inline-block;border-radius:5px;background:#eaf0ff;color:#2745ad;padding:5px 8px;font:600 12px var(--mono)}.tag:hover{text-decoration:underline}.explain{margin-top:4px;font-size:12px;color:var(--second)}.methods{margin-top:18px;padding:17px 20px;background:#e8edf7;border-radius:12px;font-size:13px;overflow-wrap:anywhere}.methods summary{font-weight:650}.methods p{margin-top:10px;max-width:95ch}.methods code{font-size:12px}footer{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#596580;font-size:12px;padding:15px 0 24px}.proofbox{width:min(655px,92%);padding:0;border:0;border-radius:18px;color:var(--ink);box-shadow:0 20px 70px #0a153733;max-height:91vh}.proofbox::backdrop{background:#111b3c66}.proofbox .inside{padding:26px 28px}.proofbox h2{letter-spacing:-.04em;font-size:26px;margin-top:5px}.proofbox .close{float:right;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#edf1f9;width:36px;height:36px;font-size:24px;line-height:1}.proofbox p{margin-top:13px;white-space:pre-line;font-size:14px}.proofbox pre{border-radius:8px;background:#f1f4fa;font:12px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;padding:13px;margin-top:11px}.proofbox details{margin-top:13px;font-size:14px}.a11y{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+@media(max-width:1050px){.wrap{width:calc(100% - 48px)}.left,.right{padding:22px}.case{grid-template-columns:.9fr 1.1fr}.switches{gap:11px}.sheet{grid-template-columns:1.22fr 1fr}.colhead,.pick{padding-inline:12px;gap:6px}.rollup{gap:12px}.left{display:flex;flex-direction:column;justify-content:space-between}}
+@media(max-width:830px){.case,.sheet{grid-template-columns:1fr}.left{padding:21px 26px}.flow{max-width:392px;margin:3px auto 0}.left ul{margin-top:7px}.left li code{font-size:17px}.right p{min-height:0}.aside{border-left:0;border-top:1px solid var(--line)}.intro .label{display:none}.section-head p{display:none}.sheet .pick{grid-template-columns:.65fr 1.5fr 1.25fr .92fr}.colhead{grid-template-columns:.65fr 1.5fr 1.25fr .92fr}#lines{max-height:221px}.pick code:nth-child(2){font-size:12px}}
+@media(max-width:550px){.wrap{width:calc(100% - 30px)}.top{min-height:54px;gap:8px}.top .trail{display:none}.top .mark{font-size:15px}.top>a{font-size:12px}main{padding:23px 0 14px}.intro{margin-bottom:17px}.intro p{font-size:14px;line-height:1.4}.left,.right{padding:18px}.switches{grid-template-columns:1fr;gap:12px}.left .row code{font-size:11px}.left ul{gap:7px;padding-top:12px}.left li{font-size:11px;gap:3px}.left li code{font-size:14px}.flow .micro{font-size:15px}.flow text{font-size:25px}.outcome h2{font-size:20px}.right{gap:15px}.focus-evidence{gap:7px}.section-head{margin-top:24px;align-items:flex-start;flex-direction:column}.section-head h2{font-size:21px}.section-head label,select{width:100%}.rollup{font-size:12px;padding:12px;gap:10px}.count{width:100%}.sheet .pick,.sheet .colhead{grid-template-columns:34px minmax(112px,1fr) 83px 55px;gap:5px;font-size:12px;min-height:42px;padding-inline:10px}.pick code:nth-child(2){font-size:11px;letter-spacing:-.02em}.pick .badge{font-size:9px;padding:5px}.pick .badge:before{display:none}.pick code:nth-child(3){font-size:11px}.aside{padding:17px}.proofbox .inside{padding:20px}.methods{padding:15px}footer{display:block}footer span{display:block;margin-top:4px}}
+@media(max-width:365px){.sheet .pick,.sheet .colhead{grid-template-columns:29px minmax(92px,1fr) 70px 49px;gap:3px;padding-inline:6px;font-size:11px}.pick code:nth-child(2),.pick code:nth-child(3){font-size:10px;letter-spacing:-.02em}.pick .badge{padding:5px 3px;font-size:9px}}
+</style></head>
+<body>
+<header><div class="wrap top">
+<div class="mark"><svg aria-hidden="true" width="29" height="27" viewBox="0 0 30 28"><rect width="30" height="28" rx="7" fill="#2a46ca"/><g stroke="#fff" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M6 8h5c4 0 3 6 8 6h5M6 20h5c4 0 3-6 8-6"/><path d="m21 11 3 3-3 3"/></g></svg>Order review</div>
+<span class="trail">Knolo Evidence Pack</span><a href="#records">Inspect the batch ↓</a></div></header>
+<main class="wrap">
+<div class="intro"><div><h1>Two orders, one cell</h1><p>One row can point to two different orders. Change how it was imported to see why.</p></div><span class="label">Synthetic orders · Offline</span></div>
+<section class="case" aria-label="Try six interpretations of one row">
+<div class="left">
+<div class="row"><span class="label">Source ledger</span><code>calendar.csv / C01</code></div>
+<svg class="flow" viewBox="0 0 448 145" role="img" aria-label="Order codes 00123 and 123 can both display as 123 when stored as numbers">
+<g fill="none" stroke="#aabcff" stroke-width="2.3"><path id="wire1" d="M128 35H191C230 35 215 73 256 73H303"/><path d="M128 111H191C230 111 215 73 256 73H303"/><path d="M294 66L302 73L294 80"/></g>
+<g stroke="#aabcff" fill="#334fc0" stroke-width="1.2"><rect id="box1" x="2" y="7" width="126" height="56" rx="10"/><rect x="2" y="84" width="126" height="56" rx="10"/></g>
+<text x="65" y="33" text-anchor="middle">00123</text><text class="micro" x="65" y="51" text-anchor="middle">USD 12.50</text>
+<text x="65" y="110" text-anchor="middle">123</text><text class="micro" x="65" y="128" text-anchor="middle">USD 87.50</text>
+<rect x="304" y="37" width="141" height="72" rx="11" fill="#eff4ff"/><text x="374" y="71" text-anchor="middle" style="fill:#142c93;font-size:29px">123</text>
+<text id="cellLabel" class="micro" x="374" y="93" text-anchor="middle" style="fill:#314687">Numeric cell</text>
+<circle cx="255" cy="73" r="4.6" fill="#d6e0ff"/>
+</svg>
+<ul><li>Order field<code>123</code></li><li>Amount<code>87.50 USD</code></li><li>Ship date<code>04/05/2026</code></li></ul>
+</div>
+<div class="right">
+<div class="switches">
+<fieldset><legend>Order code came from</legend><div class="choices">
+<label><input type="radio" name="origin" value="text"><span>Original text</span></label>
+<label><input type="radio" name="origin" value="number" checked><span>Numeric save</span></label></div></fieldset>
+<fieldset><legend>Date order</legend><div class="choices">
+<label><input type="radio" name="date" value="dmy"><span>DMY</span></label>
+<label><input type="radio" name="date" value="mdy" checked><span>MDY</span></label>
+<label><input type="radio" name="date" value="unknown"><span>Unknown</span></label></div></fieldset>
+</div>
+<div aria-live="polite"><div class="outcome"><span id="decision" class="badge hold">HOLD</span><h2 id="result">Two possible orders</h2></div><p id="why"></p></div>
+<div class="focus-evidence"><button class="ref" id="openRule" type="button"></button><code id="clock"></code></div>
+</div></section>
+<section id="records">
+<div class="section-head"><div><h2>Inspect the batch</h2><p>Choose a row to see the original fields, decision and supporting rules.</p></div><label><span class="a11y">Source batch</span><select id="batch"></select></label></div>
+<div class="sheet">
+<div class="list"><div class="rollup" id="rollup"></div>
+<div class="colhead"><span>Row</span><span>Order code</span><span>Amount</span><span>Decision</span></div><div id="lines" aria-label="Select an order"></div></div>
+<aside class="aside" aria-live="polite" id="aside"></aside>
+</div>
+</section>
+<details class="methods" id="methods"><summary>What the six Knolo receipts establish</summary>
+<p>Each receipt connects one recorded query to one rule in the local Knowledge Image. A separate program applies these rules to synthetic records. The check establishes which text was retrieved. The tests and control totals check the decisions.</p>
+<p id="pin" class="mono"></p><p>Run <code>npm run verify</code> in the extracted project after installing the pinned packages. This page displays the saved results and does not call a verification service.</p><div class="tags" id="allRules" style="margin-top:12px"></div></details>
+</main>
+<footer class="wrap"><span>Vietnamese and US formats · 10 recorded scenarios</span><span>Local demonstration · No real orders</span></footer>
+<dialog class="proofbox" id="proofbox" aria-labelledby="proofTitle"><div class="inside">
+<form method="dialog"><button class="close" aria-label="Close rule" type="submit">×</button></form>
+<div class="label" id="proofCode"></div><h2 id="proofTitle"></h2><p id="proofText"></p>
+<details id="receiptPanel"><summary>Recorded verification and citation</summary><pre id="proofOutput"></pre></details>
+</div></dialog>
+<script type="application/json" id="data">@@RECORDED_DATA@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {report,entries}=JSON.parse($('data').textContent);
+const find=n=>report.scenarios.find(s=>s.name===n);
+const node=(name,text,cls)=>{const el=document.createElement(name);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el};
+const titles=['Original export','After a numeric save','Original text · DMY','Original text · MDY','Original text · unknown date','Numeric cell · MDY','Semicolon export','Unknown number format','Numeric cell · DMY','Numeric cell · unknown date'];
+const dateWords={dmy:'May 4, 2026',mdy:'April 5, 2026'};
+const reasons={identifier_collision:'Both 00123 and 123 fit this numeric cell. Ask for the original text export before matching the payment.',numeric_precision:'The numeric export may have lost digits after position 15. A matching rounded code is insufficient.',scientific_rendering:'This display may omit digits. Request the full text code.',need_original_text:'Only one code matches today. Get the original text before treating the match as exact.',number_format_missing:'The punctuation needs a declared number format before the amount can be posted.',malformed_grouping:'A digit group has the wrong length for this format.',invalid_scale:'This column uses whole đồng. A fractional value falls outside its contract.',invalid_date:'This day does not exist in the stated calendar.',duplicate_order:'The same order code occurs more than once. Both rows are on hold.',missing_ledger_code:'No ledger order matches this code. Check the original reference.',unsupported_currency:'The sample contract covers USD and VND only.',date_order_missing:'The source does not specify which part is the month.'};
+function showProof(code){
+ const r=entries.find(r=>r.code===code);
+ $('proofCode').textContent=code+'  /  '+report.evidence[code].source;
+ $('proofTitle').textContent=r.title;$('proofText').textContent=r.body;
+ $('proofOutput').textContent=JSON.stringify({query:report.evidence[code].query,verify:r.verified,cite:r.citation},null,2);
+ $('receiptPanel').open=false;$('proofbox').showModal();$('proofbox').scrollTop=0;
+}
+function ruleTag(c){const b=node('button',c,'tag');b.type='button';b.title=entries.find(r=>r.code===c).title;b.onclick=()=>showProof(c);return b}
+function renderCase(){
+ const numeric=document.querySelector('input[name=origin]:checked').value==='number';
+ const date=document.querySelector('input[name=date]:checked').value;
+ const key=numeric?'number'+(date==='mdy'?'':'-'+date):date;
+ const row=find('same-bytes-'+key).rows[0];
+ const d=row.resolved.date, code=numeric?'ORD-01':'CAL-01';
+ $('cellLabel').textContent=numeric?'Numeric cell':'Exact text';
+ $('wire1').style.opacity=numeric?'1':'.15';$('box1').style.opacity=numeric?'1':'.4';
+ $('decision').textContent=row.status;$('decision').className='badge '+row.status.toLowerCase();
+ $('result').textContent=numeric?(d?'Two possible orders':'Order and date unclear'):d?dateWords[key]:'Two possible dates';
+ $('why').textContent=numeric?(d?'A spreadsheet can drop the leading zeroes. Even if the amount looks familiar, request the original order code.':'Ask for the original order code and the date convention. The row has two independent reasons to stay on hold.'):d?'The original text matches order 123 exactly. The declared date order makes the shipping day unambiguous.':'The order code is intact. Ask whether 04 means April or the fourth day of May before scheduling shipment.';
+ $('openRule').textContent='Read '+code+' · '+entries.find(r=>r.code===code).title+' ↗';$('openRule').onclick=()=>showProof(code);
+ $('clock').textContent=d?'Parsed date '+d:'Date unresolved';
+}
+for(const x of document.querySelectorAll('input[type=radio]'))x.addEventListener('change',renderCase);
+function badge(status){return node('span',status,'badge '+status.toLowerCase())}
+function selectRow(row,button){
+ for(const el of $('lines').children)el.setAttribute('aria-pressed',String(el===button));
+ const info=$('aside'),h=node('h3','Row '+row.raw.row);h.append(badge(row.status));
+ const reason=node('p',row.issues.map(x=>reasons[x.code]||x.code).join(' ')||'This row passes the order, amount, date and duplicate checks.');
+ const fields=node('dl',undefined,'details');
+ const add=(k,v)=>fields.append(node('dt',k),node('dd',v));
+ add('Matched order',row.resolved.order??'Unresolved');
+ add('Date in source',row.raw.ship_date);add('Shipping day',row.resolved.date??'Unresolved');
+ add('Posted amount',row.status==='ACCEPT'?row.resolved.amountMinor+(row.raw.currency==='USD'?' USD cents':' VND'):'Excluded');
+ if(row.issues[0]?.candidates?.length)add('Candidates',row.issues[0].candidates.join(' or '));
+ const tags=node('div',undefined,'tags');
+ const priority=new Set([...row.issues.map(v=>v.rule),...row.rules]);for(const id of priority)tags.append(ruleTag(id));
+ info.replaceChildren(h,reason,fields,node('p',row.raw.note,'quote'),node('div','Rules and saved evidence','label'),tags);
+}
+function renderBatch(){
+ const b=find($('batch').value), roll=$('rollup');
+ roll.replaceChildren(node('b',b.inputCount+' '+(b.inputCount===1?'record':'records'),'count'));
+ for(const [k,name] of [['ACCEPT','accepted'],['HOLD','held'],['REJECT','rejected']])roll.append(node('span',b.counts[k]+' '+name));
+ const lines=$('lines');lines.replaceChildren();lines.scrollTop=0;
+ for(const row of b.rows){
+  const btn=node('button',undefined,'pick');btn.type='button';
+  btn.append(node('code',row.raw.row),node('code',row.raw.order),node('code',row.raw.amount+' '+row.raw.currency),badge(row.status));
+  btn.onclick=()=>selectRow(row,btn);lines.append(btn);
+ }
+ const initial=b.name==='original'?1:0;
+ selectRow(b.rows[initial],lines.children[initial]);
+}
+report.scenarios.forEach((s,i)=>$('batch').add(new Option(titles[i],s.name)));
+$('batch').onchange=renderBatch;$('pin').textContent='SHA-256  '+report.pin.sha256;
+for(const rule of entries)$('allRules').append(ruleTag(rule.code));
+renderCase();renderBatch();
+</script>
+</body></html>

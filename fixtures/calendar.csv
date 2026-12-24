@@ -1,0 +1,2 @@
+row,order,amount,currency,ship_date,note
+C01,123,87.50,USD,04/05/2026,The same row interpreted under six different contracts

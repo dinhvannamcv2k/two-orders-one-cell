@@ -1,0 +1,209 @@
+{
+  "ledger": [
+    "00123",
+    "123",
+    "12345678901234567",
+    "12345678901234500",
+    "901",
+    "902",
+    "903",
+    "904",
+    "905",
+    "906",
+    "907",
+    "908",
+    "909",
+    "910",
+    "911",
+    "912",
+    "913",
+    "914",
+    "915",
+    "00000",
+    "0"
+  ],
+  "cases": [
+    {
+      "name": "original",
+      "file": "goc.csv",
+      "contract": {
+        "origin": "text",
+        "numbers": "vi-VN",
+        "dates": "DMY"
+      },
+      "expected": {
+        "counts": {
+          "ACCEPT": 5,
+          "HOLD": 3,
+          "REJECT": 4
+        },
+        "totalsMinor": {
+          "USD": "133450",
+          "VND": "245000"
+        }
+      }
+    },
+    {
+      "name": "numeric-save",
+      "file": "saved.csv",
+      "contract": {
+        "origin": "spreadsheet-number",
+        "numbers": "en-US",
+        "dates": "MDY"
+      },
+      "expected": {
+        "counts": {
+          "ACCEPT": 0,
+          "HOLD": 4,
+          "REJECT": 0
+        },
+        "totalsMinor": {}
+      }
+    },
+    {
+      "name": "same-bytes-dmy",
+      "file": "calendar.csv",
+      "contract": {
+        "origin": "text",
+        "numbers": "en-US",
+        "dates": "DMY"
+      },
+      "expected": {
+        "counts": {
+          "ACCEPT": 1,
+          "HOLD": 0,
+          "REJECT": 0
+        },
+        "totalsMinor": {
+          "USD": "8750"
+        }
+      }
+    },
+    {
+      "name": "same-bytes-mdy",
+      "file": "calendar.csv",
+      "contract": {
+        "origin": "text",
+        "numbers": "en-US",
+        "dates": "MDY"
+      },
+      "expected": {
+        "counts": {
+          "ACCEPT": 1,
+          "HOLD": 0,
+          "REJECT": 0
+        },
+        "totalsMinor": {
+          "USD": "8750"
+        }
+      }
+    },
+    {
+      "name": "same-bytes-unknown",
+      "file": "calendar.csv",
+      "contract": {
+        "origin": "text",
+        "numbers": "en-US",
+        "dates": "unknown"
+      },
+      "expected": {
+        "counts": {
+          "ACCEPT": 0,
+          "HOLD": 1,
+          "REJECT": 0
+        },
+        "totalsMinor": {}
+      }
+    },
+    {
+      "name": "same-bytes-number",
+      "file": "calendar.csv",
+      "contract": {
+        "origin": "spreadsheet-number",
+        "numbers": "en-US",
+        "dates": "MDY"
+      },
+      "expected": {
+        "counts": {
+          "ACCEPT": 0,
+          "HOLD": 1,
+          "REJECT": 0
+        },
+        "totalsMinor": {}
+      }
+    },
+    {
+      "name": "semicolon",
+      "file": "regional.csv",
+      "contract": {
+        "origin": "text",
+        "numbers": "vi-VN",
+        "dates": "DMY",
+        "delimiter": ";"
+      },
+      "expected": {
+        "counts": {
+          "ACCEPT": 2,
+          "HOLD": 0,
+          "REJECT": 0
+        },
+        "totalsMinor": {
+          "USD": "123450",
+          "VND": "50000"
+        }
+      }
+    },
+    {
+      "name": "format-unknown",
+      "file": "regional.csv",
+      "contract": {
+        "origin": "text",
+        "numbers": "unknown",
+        "dates": "DMY",
+        "delimiter": ";"
+      },
+      "expected": {
+        "counts": {
+          "ACCEPT": 0,
+          "HOLD": 2,
+          "REJECT": 0
+        },
+        "totalsMinor": {}
+      }
+    },
+    {
+      "name": "same-bytes-number-dmy",
+      "file": "calendar.csv",
+      "contract": {
+        "origin": "spreadsheet-number",
+        "numbers": "en-US",
+        "dates": "DMY"
+      },
+      "expected": {
+        "counts": {
+          "ACCEPT": 0,
+          "HOLD": 1,
+          "REJECT": 0
+        },
+        "totalsMinor": {}
+      }
+    },
+    {
+      "name": "same-bytes-number-unknown",
+      "file": "calendar.csv",
+      "contract": {
+        "origin": "spreadsheet-number",
+        "numbers": "en-US",
+        "dates": "unknown"
+      },
+      "expected": {
+        "counts": {
+          "ACCEPT": 0,
+          "HOLD": 1,
+          "REJECT": 0
+        },
+        "totalsMinor": {}
+      }
+    }
+  ]
+}

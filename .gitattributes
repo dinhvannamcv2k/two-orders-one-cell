@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.v5 -text
+*.csv -text
+proof/** -text
+review.html -text

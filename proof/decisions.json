@@ -1,0 +1,1027 @@
+{
+  "scope": "Synthetic orders only. Receipts establish retrieval provenance. The reconciliation tests check the decisions separately.",
+  "pin": {
+    "sha256": "19e036fb9d6822d3d77d9aa131d02d2b871807960e317825d51144b6aabc7d61",
+    "stateRoot": "sha256-391e806c2e061e6758faa3acf4181385a6b31663f7880cfc7fbf7ca3f2a0350f",
+    "scope": "skills",
+    "chunks": 6
+  },
+  "evidence": {
+    "ORD-01": {
+      "source": "skills/identity/SKILL.md",
+      "query": "\"Identifier collision\"",
+      "objectId": "sha256-c4e240b3d1b5be4c662f4f1db17ad59eba99d6f97bf4e332ab8d9ec71e5f0d8f",
+      "receipt": "receipts/ORD-01.json",
+      "verification": "receipts/ORD-01.verify.json",
+      "citation": "receipts/ORD-01.cite.json",
+      "bundleSha256": "sha256-d238a5d6ca4b47fd4557d527ce2f117ada810b326478736fd877ab5c083904a1"
+    },
+    "ORD-02": {
+      "source": "skills/precision/SKILL.md",
+      "query": "\"Precision loss\"",
+      "objectId": "sha256-486e4604f4b209295c473f0bc7a8112f7c62feb7c2197f5d256bac8e5c26f015",
+      "receipt": "receipts/ORD-02.json",
+      "verification": "receipts/ORD-02.verify.json",
+      "citation": "receipts/ORD-02.cite.json",
+      "bundleSha256": "sha256-2c15f037ac788c3a8a52ded1af43f32d1a92a8bb517777a0df10c965a2ebcd7d"
+    },
+    "AMT-01": {
+      "source": "skills/amount/SKILL.md",
+      "query": "\"Decimal contract\"",
+      "objectId": "sha256-a1c882539f2423eb80de22ea64e7d07274254b25a3d549bd2db7e93aa58a3328",
+      "receipt": "receipts/AMT-01.json",
+      "verification": "receipts/AMT-01.verify.json",
+      "citation": "receipts/AMT-01.cite.json",
+      "bundleSha256": "sha256-01cf65e6c701d6bf8b301f7e543ac2ced84c83af772876651e99290ada3bbaa2"
+    },
+    "CAL-01": {
+      "source": "skills/calendar/SKILL.md",
+      "query": "\"Calendar ambiguity\"",
+      "objectId": "sha256-42f279676e1ee455c514364c19d3c0e5d69519f85e9304e374eef4d142ef7f91",
+      "receipt": "receipts/CAL-01.json",
+      "verification": "receipts/CAL-01.verify.json",
+      "citation": "receipts/CAL-01.cite.json",
+      "bundleSha256": "sha256-4823d99092ece425064d915d60571f011c588ffc6fed4d2cb016f9e2a61ab87b"
+    },
+    "CSV-01": {
+      "source": "skills/records/SKILL.md",
+      "query": "\"Record boundary\"",
+      "objectId": "sha256-5834a6a31b9f0b3def22d0778ab118e64127597c925ae420cb99a137b3337361",
+      "receipt": "receipts/CSV-01.json",
+      "verification": "receipts/CSV-01.verify.json",
+      "citation": "receipts/CSV-01.cite.json",
+      "bundleSha256": "sha256-0ab80ecf3896b9127f944417d33ed9d081ad4324ae2c4251dd82df4ccbf4e272"
+    },
+    "BAT-01": {
+      "source": "skills/balance/SKILL.md",
+      "query": "\"Batch conservation\"",
+      "objectId": "sha256-ea62e0fd87368df6b9bd44f513bb992939e209020da444988003eb3a6fd48127",
+      "receipt": "receipts/BAT-01.json",
+      "verification": "receipts/BAT-01.verify.json",
+      "citation": "receipts/BAT-01.cite.json",
+      "bundleSha256": "sha256-300028018aba51169d07e32f4dd0cbbe30ed7af8374350e1f722c3621fd60f38"
+    }
+  },
+  "scenarios": [
+    {
+      "name": "original",
+      "file": "goc.csv",
+      "sha256": "dd1e6588866b229934086cfd57b10846e419ede92e70c36ec93288e1ad156f69",
+      "contract": {
+        "origin": "text",
+        "numbers": "vi-VN",
+        "dates": "DMY"
+      },
+      "inputCount": 12,
+      "counts": {
+        "ACCEPT": 5,
+        "HOLD": 3,
+        "REJECT": 4
+      },
+      "totalsMinor": {
+        "USD": "133450",
+        "VND": "245000"
+      },
+      "rows": [
+        {
+          "raw": {
+            "row": "VN01",
+            "order": "00123",
+            "amount": "12,50",
+            "currency": "USD",
+            "ship_date": "04/05/2026",
+            "note": "Đà Nẵng, nhận tại quầy"
+          },
+          "resolved": {
+            "order": "00123",
+            "amountMinor": "1250",
+            "date": "2026-05-04"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [],
+          "status": "ACCEPT"
+        },
+        {
+          "raw": {
+            "row": "VN02",
+            "order": "123",
+            "amount": "87,50",
+            "currency": "USD",
+            "ship_date": "05/04/2026",
+            "note": "Giao bộ \"Trà sen\"\ntrước 9 giờ"
+          },
+          "resolved": {
+            "order": "123",
+            "amountMinor": "8750",
+            "date": "2026-04-05"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [],
+          "status": "ACCEPT"
+        },
+        {
+          "raw": {
+            "row": "VN03",
+            "order": "12345678901234567",
+            "amount": "1.234,50",
+            "currency": "USD",
+            "ship_date": "2026-05-05",
+            "note": "Ghi đúng mã dài"
+          },
+          "resolved": {
+            "order": "12345678901234567",
+            "amountMinor": "123450",
+            "date": "2026-05-05"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-02",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [],
+          "status": "ACCEPT"
+        },
+        {
+          "raw": {
+            "row": "VN04",
+            "order": "901",
+            "amount": "245.000",
+            "currency": "VND",
+            "ship_date": "29/02/2024",
+            "note": "Giữ nguyên dấu"
+          },
+          "resolved": {
+            "order": "901",
+            "amountMinor": "245000",
+            "date": "2024-02-29"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [],
+          "status": "ACCEPT"
+        },
+        {
+          "raw": {
+            "row": "VN05",
+            "order": "902",
+            "amount": "0",
+            "currency": "VND",
+            "ship_date": "2026-04-01",
+            "note": "Hàng mẫu"
+          },
+          "resolved": {
+            "order": "902",
+            "amountMinor": "0",
+            "date": "2026-04-01"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [],
+          "status": "ACCEPT"
+        },
+        {
+          "raw": {
+            "row": "VN06",
+            "order": "903",
+            "amount": "1.23.4,50",
+            "currency": "USD",
+            "ship_date": "25/04/2026",
+            "note": "Sai nhóm chữ số"
+          },
+          "resolved": {
+            "order": "903",
+            "amountMinor": null,
+            "date": "2026-04-25"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [
+            {
+              "rule": "AMT-01",
+              "status": "REJECT",
+              "code": "malformed_grouping"
+            }
+          ],
+          "status": "REJECT"
+        },
+        {
+          "raw": {
+            "row": "VN07",
+            "order": "904",
+            "amount": "28",
+            "currency": "VND",
+            "ship_date": "29/02/2025",
+            "note": "Kiểm tra ngày"
+          },
+          "resolved": {
+            "order": "904",
+            "amountMinor": "28",
+            "date": null
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [
+            {
+              "rule": "CAL-01",
+              "status": "REJECT",
+              "code": "invalid_date"
+            }
+          ],
+          "status": "REJECT"
+        },
+        {
+          "raw": {
+            "row": "VN08",
+            "order": "905",
+            "amount": "25,50",
+            "currency": "VND",
+            "ship_date": "2026-09-01",
+            "note": "Không tự làm tròn"
+          },
+          "resolved": {
+            "order": "905",
+            "amountMinor": null,
+            "date": "2026-09-01"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [
+            {
+              "rule": "AMT-01",
+              "status": "REJECT",
+              "code": "invalid_scale"
+            }
+          ],
+          "status": "REJECT"
+        },
+        {
+          "raw": {
+            "row": "VN09",
+            "order": "906",
+            "amount": "4,00",
+            "currency": "USD",
+            "ship_date": "2026-04-02",
+            "note": "Hai dòng cùng mã"
+          },
+          "resolved": {
+            "order": "906",
+            "amountMinor": "400",
+            "date": "2026-04-02"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [
+            {
+              "rule": "BAT-01",
+              "status": "HOLD",
+              "code": "duplicate_order",
+              "rows": [
+                "VN09",
+                "VN10"
+              ]
+            }
+          ],
+          "status": "HOLD"
+        },
+        {
+          "raw": {
+            "row": "VN10",
+            "order": "906",
+            "amount": "5,00",
+            "currency": "USD",
+            "ship_date": "2026-04-03",
+            "note": "Xem lại bản gốc"
+          },
+          "resolved": {
+            "order": "906",
+            "amountMinor": "500",
+            "date": "2026-04-03"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [
+            {
+              "rule": "BAT-01",
+              "status": "HOLD",
+              "code": "duplicate_order",
+              "rows": [
+                "VN09",
+                "VN10"
+              ]
+            }
+          ],
+          "status": "HOLD"
+        },
+        {
+          "raw": {
+            "row": "VN11",
+            "order": "999",
+            "amount": "12,00",
+            "currency": "USD",
+            "ship_date": "2026-08-17",
+            "note": "Chưa có trong sổ"
+          },
+          "resolved": {
+            "order": null,
+            "amountMinor": "1200",
+            "date": "2026-08-17"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [
+            {
+              "rule": "ORD-01",
+              "status": "HOLD",
+              "code": "missing_ledger_code"
+            }
+          ],
+          "status": "HOLD"
+        },
+        {
+          "raw": {
+            "row": "VN12",
+            "order": "907",
+            "amount": "3",
+            "currency": "EUR",
+            "ship_date": "2026-04-09",
+            "note": "Tiền tệ ngoài phạm vi"
+          },
+          "resolved": {
+            "order": "907",
+            "amountMinor": null,
+            "date": "2026-04-09"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [
+            {
+              "rule": "AMT-01",
+              "status": "REJECT",
+              "code": "unsupported_currency"
+            }
+          ],
+          "status": "REJECT"
+        }
+      ]
+    },
+    {
+      "name": "numeric-save",
+      "file": "saved.csv",
+      "sha256": "ae1155e1771febaf900a92f6426301b4b8c65f3b38ef8d5602ddb623d76d222a",
+      "contract": {
+        "origin": "spreadsheet-number",
+        "numbers": "en-US",
+        "dates": "MDY"
+      },
+      "inputCount": 4,
+      "counts": {
+        "ACCEPT": 0,
+        "HOLD": 4,
+        "REJECT": 0
+      },
+      "totalsMinor": {},
+      "rows": [
+        {
+          "raw": {
+            "row": "XL01",
+            "order": "123",
+            "amount": "87.50",
+            "currency": "USD",
+            "ship_date": "04/05/2026",
+            "note": "Two ledger matches"
+          },
+          "resolved": {
+            "order": null,
+            "amountMinor": "8750",
+            "date": "2026-04-05"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [
+            {
+              "rule": "ORD-01",
+              "status": "HOLD",
+              "code": "identifier_collision",
+              "candidates": [
+                "00123",
+                "123"
+              ]
+            }
+          ],
+          "status": "HOLD"
+        },
+        {
+          "raw": {
+            "row": "XL02",
+            "order": "12345678901234500",
+            "amount": "5.00",
+            "currency": "USD",
+            "ship_date": "2026-06-01",
+            "note": "The displayed value is also a real order code"
+          },
+          "resolved": {
+            "order": null,
+            "amountMinor": "500",
+            "date": "2026-06-01"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-02",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [
+            {
+              "rule": "ORD-02",
+              "status": "HOLD",
+              "code": "numeric_precision"
+            }
+          ],
+          "status": "HOLD"
+        },
+        {
+          "raw": {
+            "row": "XL03",
+            "order": "1.23457E+16",
+            "amount": "23.00",
+            "currency": "USD",
+            "ship_date": "2026-06-01",
+            "note": "The cell only shows a rounded rendering"
+          },
+          "resolved": {
+            "order": null,
+            "amountMinor": "2300",
+            "date": "2026-06-01"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-02",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [
+            {
+              "rule": "ORD-02",
+              "status": "HOLD",
+              "code": "scientific_rendering"
+            }
+          ],
+          "status": "HOLD"
+        },
+        {
+          "raw": {
+            "row": "XL04",
+            "order": "901",
+            "amount": "245000",
+            "currency": "VND",
+            "ship_date": "2026-06-03",
+            "note": "One numeric candidate still needs provenance"
+          },
+          "resolved": {
+            "order": null,
+            "amountMinor": "245000",
+            "date": "2026-06-03"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [
+            {
+              "rule": "ORD-01",
+              "status": "HOLD",
+              "code": "need_original_text",
+              "candidates": [
+                "901"
+              ]
+            }
+          ],
+          "status": "HOLD"
+        }
+      ]
+    },
+    {
+      "name": "same-bytes-dmy",
+      "file": "calendar.csv",
+      "sha256": "2089df1f395aa364c881110277d10f287c66364af24ed00fb9e237f30c59aa43",
+      "contract": {
+        "origin": "text",
+        "numbers": "en-US",
+        "dates": "DMY"
+      },
+      "inputCount": 1,
+      "counts": {
+        "ACCEPT": 1,
+        "HOLD": 0,
+        "REJECT": 0
+      },
+      "totalsMinor": {
+        "USD": "8750"
+      },
+      "rows": [
+        {
+          "raw": {
+            "row": "C01",
+            "order": "123",
+            "amount": "87.50",
+            "currency": "USD",
+            "ship_date": "04/05/2026",
+            "note": "The same row interpreted under six different contracts"
+          },
+          "resolved": {
+            "order": "123",
+            "amountMinor": "8750",
+            "date": "2026-05-04"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [],
+          "status": "ACCEPT"
+        }
+      ]
+    },
+    {
+      "name": "same-bytes-mdy",
+      "file": "calendar.csv",
+      "sha256": "2089df1f395aa364c881110277d10f287c66364af24ed00fb9e237f30c59aa43",
+      "contract": {
+        "origin": "text",
+        "numbers": "en-US",
+        "dates": "MDY"
+      },
+      "inputCount": 1,
+      "counts": {
+        "ACCEPT": 1,
+        "HOLD": 0,
+        "REJECT": 0
+      },
+      "totalsMinor": {
+        "USD": "8750"
+      },
+      "rows": [
+        {
+          "raw": {
+            "row": "C01",
+            "order": "123",
+            "amount": "87.50",
+            "currency": "USD",
+            "ship_date": "04/05/2026",
+            "note": "The same row interpreted under six different contracts"
+          },
+          "resolved": {
+            "order": "123",
+            "amountMinor": "8750",
+            "date": "2026-04-05"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [],
+          "status": "ACCEPT"
+        }
+      ]
+    },
+    {
+      "name": "same-bytes-unknown",
+      "file": "calendar.csv",
+      "sha256": "2089df1f395aa364c881110277d10f287c66364af24ed00fb9e237f30c59aa43",
+      "contract": {
+        "origin": "text",
+        "numbers": "en-US",
+        "dates": "unknown"
+      },
+      "inputCount": 1,
+      "counts": {
+        "ACCEPT": 0,
+        "HOLD": 1,
+        "REJECT": 0
+      },
+      "totalsMinor": {},
+      "rows": [
+        {
+          "raw": {
+            "row": "C01",
+            "order": "123",
+            "amount": "87.50",
+            "currency": "USD",
+            "ship_date": "04/05/2026",
+            "note": "The same row interpreted under six different contracts"
+          },
+          "resolved": {
+            "order": "123",
+            "amountMinor": "8750",
+            "date": null
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [
+            {
+              "rule": "CAL-01",
+              "status": "HOLD",
+              "code": "date_order_missing"
+            }
+          ],
+          "status": "HOLD"
+        }
+      ]
+    },
+    {
+      "name": "same-bytes-number",
+      "file": "calendar.csv",
+      "sha256": "2089df1f395aa364c881110277d10f287c66364af24ed00fb9e237f30c59aa43",
+      "contract": {
+        "origin": "spreadsheet-number",
+        "numbers": "en-US",
+        "dates": "MDY"
+      },
+      "inputCount": 1,
+      "counts": {
+        "ACCEPT": 0,
+        "HOLD": 1,
+        "REJECT": 0
+      },
+      "totalsMinor": {},
+      "rows": [
+        {
+          "raw": {
+            "row": "C01",
+            "order": "123",
+            "amount": "87.50",
+            "currency": "USD",
+            "ship_date": "04/05/2026",
+            "note": "The same row interpreted under six different contracts"
+          },
+          "resolved": {
+            "order": null,
+            "amountMinor": "8750",
+            "date": "2026-04-05"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [
+            {
+              "rule": "ORD-01",
+              "status": "HOLD",
+              "code": "identifier_collision",
+              "candidates": [
+                "00123",
+                "123"
+              ]
+            }
+          ],
+          "status": "HOLD"
+        }
+      ]
+    },
+    {
+      "name": "semicolon",
+      "file": "regional.csv",
+      "sha256": "f303e00c6c3a322735604a94aaa0c07309532c83e1d10ac212a42ba95a79ef71",
+      "contract": {
+        "origin": "text",
+        "numbers": "vi-VN",
+        "dates": "DMY",
+        "delimiter": ";"
+      },
+      "inputCount": 2,
+      "counts": {
+        "ACCEPT": 2,
+        "HOLD": 0,
+        "REJECT": 0
+      },
+      "totalsMinor": {
+        "USD": "123450",
+        "VND": "50000"
+      },
+      "rows": [
+        {
+          "raw": {
+            "row": "R01",
+            "order": "908",
+            "amount": "1.234,50",
+            "currency": "USD",
+            "ship_date": "28/02/2026",
+            "note": "Ẩn dấu ; trong ghi chú"
+          },
+          "resolved": {
+            "order": "908",
+            "amountMinor": "123450",
+            "date": "2026-02-28"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [],
+          "status": "ACCEPT"
+        },
+        {
+          "raw": {
+            "row": "R02",
+            "order": "909",
+            "amount": "50.000",
+            "currency": "VND",
+            "ship_date": "02/03/2026",
+            "note": "Phí giao tại quầy"
+          },
+          "resolved": {
+            "order": "909",
+            "amountMinor": "50000",
+            "date": "2026-03-02"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [],
+          "status": "ACCEPT"
+        }
+      ]
+    },
+    {
+      "name": "format-unknown",
+      "file": "regional.csv",
+      "sha256": "f303e00c6c3a322735604a94aaa0c07309532c83e1d10ac212a42ba95a79ef71",
+      "contract": {
+        "origin": "text",
+        "numbers": "unknown",
+        "dates": "DMY",
+        "delimiter": ";"
+      },
+      "inputCount": 2,
+      "counts": {
+        "ACCEPT": 0,
+        "HOLD": 2,
+        "REJECT": 0
+      },
+      "totalsMinor": {},
+      "rows": [
+        {
+          "raw": {
+            "row": "R01",
+            "order": "908",
+            "amount": "1.234,50",
+            "currency": "USD",
+            "ship_date": "28/02/2026",
+            "note": "Ẩn dấu ; trong ghi chú"
+          },
+          "resolved": {
+            "order": "908",
+            "amountMinor": null,
+            "date": "2026-02-28"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [
+            {
+              "rule": "AMT-01",
+              "status": "HOLD",
+              "code": "number_format_missing"
+            }
+          ],
+          "status": "HOLD"
+        },
+        {
+          "raw": {
+            "row": "R02",
+            "order": "909",
+            "amount": "50.000",
+            "currency": "VND",
+            "ship_date": "02/03/2026",
+            "note": "Phí giao tại quầy"
+          },
+          "resolved": {
+            "order": "909",
+            "amountMinor": null,
+            "date": "2026-03-02"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [
+            {
+              "rule": "AMT-01",
+              "status": "HOLD",
+              "code": "number_format_missing"
+            }
+          ],
+          "status": "HOLD"
+        }
+      ]
+    },
+    {
+      "name": "same-bytes-number-dmy",
+      "file": "calendar.csv",
+      "sha256": "2089df1f395aa364c881110277d10f287c66364af24ed00fb9e237f30c59aa43",
+      "contract": {
+        "origin": "spreadsheet-number",
+        "numbers": "en-US",
+        "dates": "DMY"
+      },
+      "inputCount": 1,
+      "counts": {
+        "ACCEPT": 0,
+        "HOLD": 1,
+        "REJECT": 0
+      },
+      "totalsMinor": {},
+      "rows": [
+        {
+          "raw": {
+            "row": "C01",
+            "order": "123",
+            "amount": "87.50",
+            "currency": "USD",
+            "ship_date": "04/05/2026",
+            "note": "The same row interpreted under six different contracts"
+          },
+          "resolved": {
+            "order": null,
+            "amountMinor": "8750",
+            "date": "2026-05-04"
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [
+            {
+              "rule": "ORD-01",
+              "status": "HOLD",
+              "code": "identifier_collision",
+              "candidates": [
+                "00123",
+                "123"
+              ]
+            }
+          ],
+          "status": "HOLD"
+        }
+      ]
+    },
+    {
+      "name": "same-bytes-number-unknown",
+      "file": "calendar.csv",
+      "sha256": "2089df1f395aa364c881110277d10f287c66364af24ed00fb9e237f30c59aa43",
+      "contract": {
+        "origin": "spreadsheet-number",
+        "numbers": "en-US",
+        "dates": "unknown"
+      },
+      "inputCount": 1,
+      "counts": {
+        "ACCEPT": 0,
+        "HOLD": 1,
+        "REJECT": 0
+      },
+      "totalsMinor": {},
+      "rows": [
+        {
+          "raw": {
+            "row": "C01",
+            "order": "123",
+            "amount": "87.50",
+            "currency": "USD",
+            "ship_date": "04/05/2026",
+            "note": "The same row interpreted under six different contracts"
+          },
+          "resolved": {
+            "order": null,
+            "amountMinor": "8750",
+            "date": null
+          },
+          "rules": [
+            "CSV-01",
+            "ORD-01",
+            "AMT-01",
+            "CAL-01",
+            "BAT-01"
+          ],
+          "issues": [
+            {
+              "rule": "ORD-01",
+              "status": "HOLD",
+              "code": "identifier_collision",
+              "candidates": [
+                "00123",
+                "123"
+              ]
+            },
+            {
+              "rule": "CAL-01",
+              "status": "HOLD",
+              "code": "date_order_missing"
+            }
+          ],
+          "status": "HOLD"
+        }
+      ]
+    }
+  ]
+}

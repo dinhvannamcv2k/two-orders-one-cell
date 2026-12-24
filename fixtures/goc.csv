@@ -1,0 +1,14 @@
+﻿row,order,amount,currency,ship_date,note
+VN01,00123,"12,50",USD,04/05/2026,"Đà Nẵng, nhận tại quầy"
+VN02,123,"87,50",USD,05/04/2026,"Giao bộ ""Trà sen""
+trước 9 giờ"
+VN03,12345678901234567,"1.234,50",USD,2026-05-05,Ghi đúng mã dài
+VN04,901,245.000,VND,29/02/2024,Giữ nguyên dấu
+VN05,902,0,VND,2026-04-01,Hàng mẫu
+VN06,903,"1.23.4,50",USD,25/04/2026,Sai nhóm chữ số
+VN07,904,28,VND,29/02/2025,Kiểm tra ngày
+VN08,905,"25,50",VND,2026-09-01,Không tự làm tròn
+VN09,906,"4,00",USD,2026-04-02,Hai dòng cùng mã
+VN10,906,"5,00",USD,2026-04-03,Xem lại bản gốc
+VN11,999,"12,00",USD,2026-08-17,Chưa có trong sổ
+VN12,907,3,EUR,2026-04-09,Tiền tệ ngoài phạm vi

@@ -1,0 +1,3 @@
+row;order;amount;currency;ship_date;note
+R01;908;1.234,50;USD;28/02/2026;"Ẩn dấu ; trong ghi chú"
+R02;909;50.000;VND;02/03/2026;Phí giao tại quầy

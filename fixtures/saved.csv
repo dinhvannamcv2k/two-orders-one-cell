@@ -1,0 +1,5 @@
+row,order,amount,currency,ship_date,note
+XL01,123,87.50,USD,04/05/2026,Two ledger matches
+XL02,12345678901234500,5.00,USD,2026-06-01,The displayed value is also a real order code
+XL03,1.23457E+16,23.00,USD,2026-06-01,The cell only shows a rounded rendering
+XL04,901,245000,VND,2026-06-03,One numeric candidate still needs provenance
